@@ -7,7 +7,7 @@ from pydantic import BaseModel
 from sqlalchemy import create_engine, Column, Integer, String, Float, DateTime, Text
 from sqlalchemy.orm import declarative_base, sessionmaker, Session
 
-DB_URL = os.getenv("DATABASE_URL", "sqlite:///./lifeos.db").replace("postgres://", "postgresql://")
+DB_URL = (os.getenv("DATABASE_URL") or "sqlite:///./lifeos.db").replace("postgres://", "postgresql://")
 SECRET = os.getenv("JWT_SECRET", "dev-secret-change-me")
 engine = create_engine(DB_URL, connect_args={"check_same_thread": False} if DB_URL.startswith("sqlite") else {})
 SessionLocal = sessionmaker(bind=engine)
