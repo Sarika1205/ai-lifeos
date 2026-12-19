@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ai-lifeos-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase: { name: ai-lifeos-db, property: connectionString }
+databases:
+  - name: ai-lifeos-db
+    plan: free
