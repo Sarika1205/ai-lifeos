@@ -281,7 +281,7 @@ function Privacy({ id, onDeleted }: { id: number; onDeleted: () => void }) {
         <div className="max-h-80 overflow-auto text-sm">
           {audit.d?.map((a, i) => <div key={i} className="border-b py-1 flex gap-2"><span className="text-slate-500 w-36 shrink-0">{a.ts?.slice(0, 16).replace("T", " ")}</span><span className="font-medium">{a.actor}</span><span>{a.action}</span></div>)}
         </div>
-        <p className="text-xs text-slate-400">API: {API}</p>
+        <p className="text-xs text-slate-400">API: {API || "same origin (/api)"}</p>
       </div>
     </div>
   );

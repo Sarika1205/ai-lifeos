@@ -1,8 +1,3 @@
-import os, sys
-os.environ["DATABASE_URL"] = "sqlite:///./test.db"
-if os.path.exists("test.db"):
-    os.remove("test.db")
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from fastapi.testclient import TestClient
 from app import app
 
